@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>EchoVideo 字幕同步</title>
+  <link rel="stylesheet" href="popup.css">
+  <script type="module" src="popup.js"></script>
+</head>
+<body>
+  <header>
+    <h1>字幕同步</h1>
+    <span id="status" class="pill" role="status">读取中</span>
+    <label>自动同步 <input type="checkbox" role="switch" id="auto" disabled></label>
+  </header>
+  <p id="notice" class="tip warn" role="status" hidden></p>
+  <main id="current"></main>
+  <details id="others" hidden>
+    <summary id="others-title"></summary>
+    <div id="others-list"></div>
+  </details>
+  <div class="actions">
+    <button id="scan" class="primary" disabled>立即同步全部</button>
+    <button id="folder">打开下载目录</button>
+  </div>
+  <p class="note">只同步勾选的课程 · 下载目录 / EchoTranscripts</p>
+  <footer>
+    <button id="copy">复制诊断信息（已脱敏）</button>
+    <button id="export">下载报告</button>
+  </footer>
+  <p id="message" role="status"></p>
+</body>
+</html>

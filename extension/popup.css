@@ -1,0 +1,68 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f6f8f8; --card: #fff; --line: #dfe6e6; --text: #17302f; --muted: #586b6a;
+  --accent: #087960; --on-accent: #fff; --track: #e3eaea; --soft: #e8eeee; --idle: #9aabaa;
+  --ok-bg: #dcf1ea; --ok: #075f4c; --warn-bg: #fdeedd; --warn: #8a3f0a; --warn-bar: #d9822b;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161d1d; --card: #1f2828; --line: #334040; --text: #e6eeed; --muted: #a3b4b2;
+    --accent: #4cc2a2; --on-accent: #08241d; --track: #334040; --soft: #2b3636; --idle: #728583;
+    --ok-bg: #153d33; --ok: #8fe0c8; --warn-bg: #45290f; --warn: #ffc48f; --warn-bar: #e59a4c;
+  }
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body { width: 360px; margin: 0; padding: 16px; font: 14px/1.5 system-ui, "Microsoft YaHei", sans-serif; color: var(--text); background: var(--bg) }
+h1, h2, p, ul { margin: 0; padding: 0 }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+
+header { display: flex; align-items: center; gap: 8px; margin-bottom: 14px }
+h1 { font-size: 16px; font-weight: 600 }
+.pill { padding: 1px 9px; border-radius: 99px; font-size: 12px; white-space: nowrap; background: var(--soft); color: var(--muted) }
+.pill.ok { background: var(--ok-bg); color: var(--ok) }
+.pill.warn { background: var(--warn-bg); color: var(--warn) }
+label { display: flex; align-items: center; gap: 8px; margin-left: auto; font-size: 13px; cursor: pointer }
+[role=switch] { appearance: none; position: relative; width: 38px; height: 22px; margin: 0; border-radius: 99px; background: var(--idle); cursor: pointer; transition: background .15s }
+[role=switch]::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform .15s }
+[role=switch]:checked { background: var(--accent) }
+[role=switch]:checked::after { transform: translateX(16px) }
+[role=switch]:disabled { opacity: .5 }
+
+#current { max-height: 318px; overflow-y: auto }
+article { padding: 7px 12px; background: var(--card); border: 1px solid var(--line); border-radius: 12px }
+article + article { margin-top: 8px }
+h2 { font-size: 15px; font-weight: 600; overflow-wrap: anywhere }
+.sub { color: var(--muted); font-size: 13px }
+.bar { display: flex; height: 6px; margin: 5px 0; border-radius: 99px; overflow: hidden; background: var(--track) }
+.bar .done { background: var(--accent) }
+.bar .none { background: var(--idle) }
+.bar .bad { background: var(--warn-bar) }
+.course { min-width: 0; font-weight: 600; font-size: 14px }
+.course input { accent-color: var(--accent); width: 16px; height: 16px; margin: 0; flex: none }
+.course span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+#notice { margin: 0 0 10px }
+.tip { margin-top: 10px; font-size: 13px; color: var(--muted) }
+.tip.warn { padding: 8px 10px; border-radius: 8px; background: var(--warn-bg); color: var(--warn) }
+
+details { margin-top: 10px; font-size: 13px }
+summary { padding: 4px 2px; color: var(--muted); cursor: pointer }
+#others-list { max-height: 132px; overflow-y: auto }
+#others-list article { padding: 3px 2px; border: 0; background: none }
+#others-list article + article { margin-top: 0 }
+#others-list .course { font-weight: 400; font-size: 13px }
+button { border: 0; border-radius: 8px; padding: 9px 12px; font: inherit; color: inherit; background: var(--soft); cursor: pointer }
+button:hover:enabled { filter: brightness(.95) }
+button:disabled { opacity: .55; cursor: default }
+.again { float: right; margin-left: 8px; padding: 3px 6px; color: var(--accent); background: transparent; font-size: 12px }
+.again:hover { text-decoration: underline }
+.actions { display: flex; gap: 8px; margin-top: 14px }
+.actions button { flex: 1 }
+.primary { background: var(--accent); color: var(--on-accent); font-weight: 600 }
+.note { margin-top: 8px; font-size: 12px; color: var(--muted) }
+footer { display: flex; justify-content: space-between; margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--line) }
+footer button { padding: 4px 2px; background: none; font-size: 12px; color: var(--muted) }
+footer button:hover:enabled { color: var(--text); text-decoration: underline }
+#message { font-size: 12px; color: var(--ok) }
+#message.warn { color: var(--warn) }
+#message:not(:empty) { margin-top: 4px }
